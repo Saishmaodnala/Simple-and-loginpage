@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Details</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #D3D3D3;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #6a1b9a;
+      text-align: center;
+    }
+
+    .section {
+      background-color:#EAF1FB;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 25px;
+      border: 1px solid #f3eaf8;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      color: #4a148c;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .form-group label {
+      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5d5d5d;
+    }
+
+    .form-group input {
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #fff;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #fce4ec;
+      box-shadow: 0 0 0 3px rgba(206, 147, 216, 0.2);
+      outline: none;
+    }
+
+    .form-actions {
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    .form-actions button {
+      padding: 10px 24px;
+      background: #42a5f5;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .form-actions button:hover {
+      background-position: right center;
+      transform: scale(1.05);
+    }
+
+    .form-actions button:active {
+      transform: scale(1);
+    }
+
+    /* Success message */
+    #success-message {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Edit Profile</h2>
+    <form>
+      <!-- Personal Details Section -->
+      <div class="section">
+        <div class="section-title">Personal Details</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name:</label>
+            <input type="text" id="first-name" placeholder="Saishma">
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Last Name:</label>
+            <input type="text" id="last-name" placeholder="Odnala">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" placeholder="saishma.odnala@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input type="text" id="phone" placeholder="+91 93918 19168">
+        </div>
+
+        <div class="form-group">
+          <label for="job">Job Title</label>
+          <input type="text" id="job" placeholder="Sales Manager">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- Change Password Section -->
+      <div class="section">
+        <div class="section-title">Change Password</div>
+
+        <div class="form-group">
+          <label for="current-password">Current Password:</label>
+          <input type="password" id="current-password" placeholder="Enter current password">
+        </div>
+
+        <div class="form-group">
+          <label for="new-password">New Password:</label>
+          <input type="password" id="new-password" placeholder="Enter new password">
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm New Password:</label>
+          <input type="password" id="confirm-password" placeholder="Confirm new password">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Save Changes</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Success Message -->
+    <div id="success-message">Changes saved successfully!</div>
+  </div>
+
+  <script>
+    const form = document.querySelector('form');
+    const successMessage = document.getElementById('success-message');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent form submission
+      successMessage.style.display = 'block';
+
+      // Hide after 3 seconds
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>

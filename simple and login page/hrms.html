@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .hidden {
+            display: none;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background: #00c4ff;
+            color:white;
+            text-align: center;
+            padding: 7px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            background-color: #fff;
+            gap:20px;
+        }
+        .illustration {
+            text-align: center;
+            padding-top:10px;
+            flex: 1;
+            background-color: #ffffff;
+            border-radius: 10px;
+        }
+        .illustration img {
+          width: 450px;
+          height: 380px;
+          margin:0 auto;
+          object-fit: contain;
+          border-radius: 10px;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          border: 1px solid lightslategray; /* <-- updated border */
+}
+        .illustration img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        .login-box {
+            background:white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            width: 340px;
+            height:auto;
+            margin-left:-80px;
+            margin-right:150px;
+            margin-top:10px;
+            transition: transform 0.3s ease;
+            border:1px solid lightslategray;
+           
+        }
+        .login-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+        }
+        .login-box h3 {
+            text-align: center;
+            color: #0034ff;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+            outline: none;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+        .link-row {
+            display: flex;
+            justify-content:center;
+            gap:10px;
+            margin-top:20px;
+        }
+        .link-left{
+            color:blue;
+            font-size:16px;
+            transition:color 0.3s ease;
+        }
+        .link-right {
+            color: red;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        .link-left:hover{
+            color:blue;
+            text-decoration: underline;
+        }
+        .link-right:hover {
+            color: red;
+            text-decoration: underline;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background:#00c4ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.3s ease;
+            margin-top: 15px; /* Added margin for space */
+        }
+        .login-btn:hover {
+            background: #009cff;
+            transform: scale(1.02);
+        }
+       
+
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #fff;
+            color: #333;
+            border-top: 1px solid #ddd;
+        }
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human Resource Management System</h1>
+        </header>
+        <div class="content">
+            <div class="illustration">
+                <img src="c:\Users\saishma odnala\Desktop\hrms.jpg" alt="HRMS Illustration">
+            </div>
+            <div class="login-box">
+                <div id="loginSection">
+                    <h3>LOGIN</h3>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginId">Login ID</label>
+                            <input type="text" id="loginId" name="loginId" required placeholder="Enter Login ID">
+                            <span id="loginIdError" class="error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required placeholder="Enter Password">
+                            <span id="passwordError" class="error"></span>
+                        </div>
+                        <button type="submit" class="login-btn">Login</button>
+                        <div class="link-row">
+                            <a href="#" class="link-left" id="signupLink">Sign Up</a>
+                            <a href="#" class="link-right" id="forgotLink">Forgot Password?</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="forgotSection" class="hidden">
+                    <h3>Reset Password</h3>
+                    <form id="forgotPasswordForm">
+                        <div class="form-group">
+                            <label for="username">User Name</label>
+                            <input type="text" id="username" placeholder="Enter User Name" required />
+                            <span id="usernameError" class="error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter New Password" required />
+                            <span id="newPasswordError" class="error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+                            <span id="confirmPasswordError" class="error"></span>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">Reset Password</button>
+                        <a href="#" class="link-right" id="backToLogin" style="display:block;margin-top:10px;text-align:center;color:blue">Back to Login</a>
+                    </form>
+                </div>
+
+                <div id="signupSection" class="hidden">
+                    <h3>Sign Up</h3>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signupUsername">User Name</label>
+                            <input type="text" id="signupUsername" placeholder="Enter User Name" required />
+                            <span class="error" id="signupUsernameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" placeholder="Enter Email" required />
+                            <span class="error" id="signupEmailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">New Password</label>
+                            <input type="password" id="signupPassword" placeholder="Enter Password" required />
+                            <span class="error" id="signupPasswordError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirm Password</label>
+                            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required />
+                            <span class="error" id="signupConfirmPasswordError"></span>
+                        </div>
+                         <button type="submit" class="login-btn">Sign Up</button>
+                         <a href="#" class="link-right" id="backToLoginFromSignup"style="display:block;margin-top:10px;text-align:center;color:blue">Back to Login</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>Copyright © 2025 Astrolite Tech Solutions Pvt Ltd. All Rights Reserved.
+                <a href="https://www.astrolitetech.com">www.astrolitetech.in</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle Forgot Password
+        document.getElementById("forgotLink").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("loginSection").classList.add("hidden");
+            document.getElementById("signupSection").classList.add("hidden");
+            document.getElementById("forgotSection").classList.remove("hidden");
+        });
+
+        document.getElementById("backToLogin").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("forgotSection").classList.add("hidden");
+            document.getElementById("loginSection").classList.remove("hidden");
+        });
+
+        // Toggle Signup
+        document.getElementById("signupLink").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("loginSection").classList.add("hidden");
+            document.getElementById("forgotSection").classList.add("hidden");
+            document.getElementById("signupSection").classList.remove("hidden");
+        });
+
+        document.getElementById("backToLoginFromSignup").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("signupSection").classList.add("hidden");
+            document.getElementById("loginSection").classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
+

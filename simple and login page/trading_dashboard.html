@@ -1,0 +1,187 @@
+<DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport"content="width=device-width,initial-scale=1.0">
+            <title>Trading Dashboard</title>
+            <link rel="stylesheet"href="styles.css">
+            <style>
+                * {
+                    margin:0;
+                    padding:0;
+                    box-sizing:borderd-box;
+                }
+                body{
+                    font-family:sans-serief;
+                    background-color:#f4f4f4; 
+                 }
+                 .main-container{
+                    width:90%;
+                    max-width:1200px;
+                    margin:20px auto;
+                    background-color:white;
+                    padding:20px;
+                    border-radius:10px;
+                    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+                 }
+                header{
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    background:white;
+                    padding:15px;
+                    border-bottom:2px solid black;
+                }
+                /*Logo And Company Name*/
+                .header-left{
+                    display:flex;
+                    align-items:center;
+                }
+                .logo{
+                    border:2px solid black;
+                    padding:5px;
+                    text-align:center;
+                    margin-right:10px;
+                 }
+                 .logo img{
+                    height:50px;
+                 }
+                 .company-name{
+                    font-size:30px;
+                    font-weight:bold;
+                    color:black;
+                    position:absolute;
+                    right:25%;
+                    transform:translateX(-50%);
+                 }
+                 .company-name span:nth-child(1){
+                    color:blue;
+                 }
+                 .company-name span:nth-child(2){
+                    color:red;
+                 }
+                 .company-name span:nth-child(3){
+                    color:black;
+                 }
+                  /*Style nav links*/
+                 nav a{
+                    text-decoration:none;
+                    margin:0 10px;
+                    color:black;
+                    font-weight:bold;
+                    padding:5px;
+                    display:inline-block;
+                 }
+                 nav.highlight{
+                    padding:5px 10px;
+                    border:2px solid black;
+                    display:inline-block;
+                 }
+                 /*HERO SECTION*/
+                 .hero{
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    padding:20px;
+                 }
+                 /*Increase the size of the Trading Chart*/
+                 .image-container{
+                    position:relative;
+                    width:700px;/*Set a fixed width for the box*/
+                    height:300px;/*Fixed height*/
+                    border:1px solid black;
+                    overflow:hidden;
+                 }
+                 .image-container img{
+                    width:100%;/*Make the image fit inside the box*/
+                    height:100%;
+                    object-fit:cover;/*Ensures the image scales properly*/
+                 }
+                 .text-container p{
+                    align-self:flex-start;
+                    margin-left:20px;
+                    font-size:25px;/*Make the text medium size*/
+                    font-weight:bold;
+                 }
+                 /*INDICATORS*/
+                 .indicators{
+                    text-align:center;
+                    padding:15px;
+                    background:#eaeaea;/*Reduce intensity of the background color*/
+                    margin-bottom:20px;/*Adds space below the heading*/
+                 }
+                 .indicators-list{
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;/*Ensures vertical alignment*/
+                    gap:15px;/*Add space between indicators*/
+                    white-space:nowrap;/*Prevents wrapping*/
+                    overflow-x:auto;/*Allows scrolling if necessary*/
+                    margin-top:20px;/*Space between heading and indicators*/
+                 }
+                 /*Indicator boxes*/
+                 .indicator{
+                    padding:15px;/*Adjust padding for equal size*/
+                    width:120px;
+                    height:40px;
+                    text-align:center;
+                    font-weight:bold;
+                    border:2px solid black;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                 }
+                 .container{
+                    width:70%;
+                    margin:auto;
+                    background-color:white;
+                 }
+                 .item1{background:greenyellow;}
+                 .item2{background:green;}
+                 .item3{background:red;}
+                 .item4{background:skyblue;}
+                 .item5{background:purple;}
+                 
+                 
+            </style>
+        </head>
+        <body>
+            <div class=" main-container">
+            <header>
+                <div class="header-left">
+                    <div class="logo">
+                        <img src="c:\Users\saishma odnala\Desktop\ats logo.jpg"alt="company Logo">
+                    </div>
+                    <div class="company-name">
+                        <span>Astrolite</span> <span>Tech</span> <span>Solutions Pvt Ltd</span>
+                    </div>
+                </div>
+                <nav>
+                    <a href="#">Indicators</a>
+                    <a href="#">Dashboard</a>
+                    <a href="#">About Us</a>
+                </nav>
+            </header>
+            <section class="hero">
+                <div class="image-container">
+                    <img src="c:\Users\saishma odnala\Desktop\trading.jpg"alt="Trading Chart">
+                </div>
+                <div class="text-container">
+                    <p>Stay ahead of the market with real-time trading</br>insights,charts,make informed decisions with powerful trading dashboard.</br>
+                        Our platform provides Cutting-edge tools</br> to analyze trends, track your investments,and maximize your profits.</br>
+                        Experience Seamless trading with a user-friendly</br>interface,live updates,and expert insights tailored to your financial goals.</p>
+                </div>
+            </section>
+            <section class="indicators">
+            <h2>Indicators</h2>
+            <div class="indicators-list">
+                <div class="Indicator item1">Indicator 1</div>
+                <div class="Indicator item2">Indicator 2</div>
+                <div class="Indicator item3">Indicator 3</div>
+                <div class="Indicator item4">Indicator 4</div>
+                <div class="Indicator item5">Indicator 5</div>
+            </div>
+            </section>
+            </div>
+        </body>
+    </html>
